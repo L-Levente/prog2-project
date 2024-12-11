@@ -1,0 +1,39 @@
+
+            <!DOCTYPE html>
+            <html lang='en'>
+            <head>
+                <meta charset='UTF-8'>
+                <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+                <title>Image Slider</title>
+            </head>
+            <body>
+                <div style='text-align: left; margin-left: 20px; margin-top: 500px;'>
+                    <button onclick='previousImage()'>&lt;&lt;</button>
+                    <button onclick='nextImage()'>&gt;&gt;</button>
+                    <br>
+                    <img id='imageDisplay' src='' alt='Image' style='max-width: 80%; height: auto; border: 2px solid #ccc; margin-bottom: 10px;'>
+                    
+                   
+                </div>
+                
+            <script>
+                let currentIndex = 0;
+                const images = {jsonImageUrls};
+
+                function showImage(index) {
+                    const imgElement = document.getElementById('imageDisplay');
+                    currentIndex = (index + images.length) % images.length; // Loop around
+                    imgElement.src = images[currentIndex];
+                }
+
+                function nextImage() {showImage(currentIndex + 1);
+                }
+
+                function previousImage() {showImage(currentIndex - 1);
+                }
+
+                // Initialize with the first image
+                window.onload = () => showImage(0);
+            </script>
+            </body>
+            </html>
